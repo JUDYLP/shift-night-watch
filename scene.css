@@ -1,0 +1,29 @@
+.monitor { margin:0 0 7px; border:3px solid #141c1f; border-bottom-color:#66716f; border-right-color:#4b5757; background:#0e171b; box-shadow:0 -1px 2px #0c1113; }
+.scene-stage { position:relative; isolation:isolate; width:100%; aspect-ratio:1100 / 430; overflow:hidden; background:#182b36; }
+#outpost-scene { display:block; width:100%; height:100%; }
+.scene-stage::after { content:""; position:absolute; pointer-events:none; inset:0; z-index:1; box-shadow:inset 0 0 12px #03090c99; }
+.feed { position:absolute; top:4.5%; left:1.8%; padding:4px 6px; font:700 10px var(--mono); letter-spacing:.09em; text-transform:uppercase; color:#d5e0da; background:#132025d9; border-left:2px solid #a7b5a8; pointer-events:none; }
+.feed i { width:5px; height:5px; display:inline-block; margin-right:5px; }
+.feed span { color:#b0c2c3; }
+.scene-controls { position:absolute; inset:0; }
+.scene-pick { position:absolute; border:1px solid transparent; background:transparent; border-radius:2px; padding:0; z-index:2; min-height:44px; min-width:44px; }
+.scene-pick[data-device=oxygen] { left:16%; width:21.64%; top:48.7%; height:23%; }
+.scene-pick[data-device=beacon] { left:43%; width:14%; top:18.8%; height:30%; }
+.scene-pick[data-device=cargo] { left:62.36%; width:21.65%; top:48.7%; height:23%; }
+.scene-pick span { position:absolute; top:0; left:50%; transform:translate(-50%,-100%); pointer-events:auto; white-space:nowrap; font:700 10px/1.2 var(--mono); letter-spacing:.06em;
+  color:var(--accent); background:#101a1ee6; border:1px solid #697877; border-left:2px solid var(--accent); padding:2px 5px; box-shadow:1px 1px 2px #0007; }
+.scene-pick:focus-visible,.scene-pick[aria-pressed=true] { background:linear-gradient(135deg,var(--accent) 0 2px,transparent 3px) left top/10px 10px no-repeat,linear-gradient(315deg,var(--accent) 0 2px,transparent 3px) right bottom/10px 10px no-repeat; }
+.scene-pick:hover:enabled span { border-color:var(--accent); box-shadow:0 0 5px var(--halo); }
+.scene-pick:focus-visible span,.scene-pick[aria-pressed=true] span { color:#081215; background:var(--accent); border-color:var(--accent); }
+figcaption { display:flex; gap:20px; align-items:center; min-height:27px; padding:3px 12px; background:linear-gradient(#151f22,#1e2729); border-top:1px solid #495752; color:#a9b7ae; font:10px/1.2 var(--mono); letter-spacing:.065em; text-transform:uppercase; }
+figcaption b { color:#e0e2cf; margin-left:4px; }
+.scope { position:relative; width:40px; height:16px; border:1px solid #495c51; background:repeating-linear-gradient(90deg,transparent 0 5px,#556b513d 5px 6px),#111c18; }
+.scope::after { content:""; position:absolute; inset:0; background:#a7bc86; clip-path:polygon(0 60%,27% 60%,34% 48%,41% 70%,49% 15%,55% 77%,63% 45%,72% 60%,100% 60%,100% 68%,72% 68%,63% 53%,55% 92%,49% 34%,42% 82%,34% 57%,28% 68%,0 68%); }
+body[data-preview=true] .scope::after { background:#f9d994; }
+@media(max-width:590px) {
+  /* Keep the scene coordinate system and native targets aligned at every size. */
+  .feed { font-size:7px; top:5px; left:5px; padding:2px 3px; }
+  .scene-pick span { font-size:8px; padding:1px 3px; }
+  figcaption { font-size:8px; gap:10px; min-height:24px; padding:2px 5px; }
+  .scope { width:26px; height:12px; }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101718">
+  <title>SHIFT · Night Watch | Outpost 09</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="scene.css">
+  <link rel="stylesheet" href="storm.css">
+  <script defer src="audio.js"></script>
+  <script defer src="machinery.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main class="chassis" aria-labelledby="station-name">
+    <header class="hud">
+      <div class="station"><div class="badge" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div><h1 id="station-name">OUTPOST-09 <span>// NIGHT WATCH</span></h1>
+          <p class="station-status"><i aria-hidden="true"></i><span id="watch-status">Watch active</span></p></div>
+      </div>
+      <div class="tools"><button type="button" id="sound" aria-pressed="true">Sound on</button><button type="button" id="restart">Restart</button></div>
+      <div class="counter"><span>Turns used</span><strong id="clock">00 / 07</strong></div>
+    </header>
+    <figure class="monitor" aria-label="Live outpost cutaway and route indicators">
+      <div class="scene-stage">
+        <canvas id="outpost-scene" width="1100" height="430" aria-label="Rainy mountainside station with an oxygen plant on the left, a beacon above the generator and a cargo bay on the right."></canvas>
+        <div class="feed"><i aria-hidden="true"></i> CAM 09 <span>/ Exterior</span></div>
+        <div class="scene-controls" role="group" aria-label="Preview a device in the outpost">
+          <button type="button" class="scene-pick oxygen" data-device="oxygen" aria-label="Preview Oxygen" aria-pressed="false"><span>1 · O<sub>2</sub></span></button>
+          <button type="button" class="scene-pick beacon" data-device="beacon" aria-label="Preview Beacon" aria-pressed="false"><span>2 · BCN</span></button>
+          <button type="button" class="scene-pick cargo" data-device="cargo" aria-label="Preview Cargo" aria-pressed="false"><span>3 · CGO</span></button>
+        </div>
+      </div>
+      <figcaption><i class="scope" aria-hidden="true"></i><span>Last powered <b id="last-system">None</b></span><span>Preview <b id="next-system">None</b></span></figcaption>
+    </figure>
+    <section class="console" aria-labelledby="routing-title">
+      <div class="console-rim"><h2 id="routing-title">Power routing</h2><p class="routing-cost">Non-oxygen routes cost <b>1 O₂</b></p></div>
+      <div class="systems" role="group" aria-label="Select a system to preview">
+          <button type="button" class="system oxygen" data-system="oxygen" aria-pressed="false">
+            <span class="switch-head"><kbd>01</kbd><span class="switch-name">Oxygen</span><i class="pilot" aria-hidden="true"></i></span>
+            <span class="switch-body"><span class="meter-bank"><span class="reading"><strong id="oxygen-value">4/5</strong><span id="oxygen-projection" class="projection" hidden> → <b id="oxygen-next"></b></span><small>reserve</small></span>
+            <span class="segments" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i></span></span>
+            <span class="lever-bed" aria-hidden="true"><i class="handle"></i></span></span>
+            <span class="switch-foot"><span class="deadline" id="oxygen-deadline">Stay above 0</span><span class="switch-mark" aria-hidden="true"></span></span>
+          </button>
+          <button type="button" class="system beacon" data-system="beacon" aria-pressed="false">
+            <span class="switch-head"><kbd>02</kbd><span class="switch-name">Beacon</span><i class="pilot" aria-hidden="true"></i></span>
+            <span class="switch-body"><span class="meter-bank"><span class="reading"><strong id="beacon-value">0/2</strong><span id="beacon-projection" class="projection" hidden> → <b id="beacon-next"></b></span><small>bursts</small></span>
+            <span class="segments" aria-hidden="true"><i></i><i></i></span></span>
+            <span class="lever-bed" aria-hidden="true"><i class="handle"></i></span></span>
+            <span class="switch-foot"><span class="deadline" id="beacon-deadline">Due turn 4</span><span class="switch-mark" aria-hidden="true"></span></span>
+          </button>
+          <button type="button" class="system cargo" data-system="cargo" aria-pressed="false">
+            <span class="switch-head"><kbd>03</kbd><span class="switch-name">Cargo</span><i class="pilot" aria-hidden="true"></i></span>
+            <span class="switch-body"><span class="meter-bank"><span class="reading"><strong id="cargo-value">0/3</strong><span id="cargo-projection" class="projection" hidden> → <b id="cargo-next"></b></span><small>locks</small></span>
+            <span class="segments" aria-hidden="true"><i></i><i></i><i></i></span></span>
+            <span class="lever-bed" aria-hidden="true"><i class="handle"></i></span></span>
+            <span class="switch-foot"><span class="deadline" id="cargo-deadline">Due turn 7</span><span class="switch-mark" aria-hidden="true"></span></span>
+          </button>
+      </div>
+      <section id="command" class="command" tabindex="-1" aria-labelledby="status-title">
+        <div class="command-copy" role="status" aria-live="polite" aria-atomic="true">
+          <h2 id="status-title">Turn 1 · Awaiting route</h2>
+          <p id="status-effects">Select a system. No turn is spent until you confirm.</p>
+          <p id="status-detail" hidden></p>
+        </div>
+        <div class="safety-guard">
+          <button id="confirm" type="button" disabled>Confirm <kbd>Enter</kbd></button>
+          <button id="restart-end" type="button" hidden>Restart shift</button>
+        </div>
+      </section>
+    </section>
+    <footer class="keystrip"><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> Select route</span><span><kbd>Enter</kbd> Confirm</span><span><kbd>Esc</kbd> Clear preview</span></footer>
+  </main>
+  <dialog id="debrief" aria-labelledby="debrief-title" aria-describedby="debrief-detail">
+    <p class="report-label">OUTPOST 09 // SHIFT LOG</p>
+    <h2 id="debrief-title"></h2><p id="debrief-detail"></p>
+    <button type="button" id="report-restart" autofocus>Restart shift</button>
+  </dialog>
+</body>
+</html>
