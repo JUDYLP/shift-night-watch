@@ -18,7 +18,7 @@ Download or clone this repository, then open `index.html` in your browser. Keep 
 
 ## Source and credits
 
-The game uses plain HTML, CSS, and JavaScript. The outpost is drawn in inline SVG, and sound effects are synthesized in the browser with Web Audio. The turn rules live in `game.js`.
+The game uses plain HTML, CSS, and JavaScript. The outpost is painted with Canvas 2D, and sound effects are synthesized in the browser with Web Audio. The turn rules live in `game.js`.
 
 **Author:** [JUDYLP](https://github.com/JUDYLP)  
 **AI assistance:** OpenAI Codex and ChatGPT assisted with design and development, including code, visuals, audio, and testing. The game itself does not call any AI service. See [AI-USE.md](AI-USE.md) for details.
